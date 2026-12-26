@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toolmend"
+version = "0.1.0"
+description = "Run the tools your AI agent asks for. Repairs small mistakes in the call, never runs half a call, and tells the model what to change."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tokenless" }]
+keywords = ["ai", "agents", "llm", "tool-calling", "function-calling", "ollama", "openai", "anthropic", "beginner"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+toolmend = "toolmend.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/tokenlesss/toolmend"
+Issues = "https://github.com/tokenlesss/toolmend/issues"
+Changelog = "https://github.com/tokenlesss/toolmend/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "anthropic",
+    "openai",
+    "httpx",
+    "google-genai>=3.12.0",
+    "ollama>=0.6.5",
+    "hypothesis>=6.178.0",
+    "mypy>=2.5.0",
+    "pydantic>=2.14.4",
+    "mcp>=2.4.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolmend"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/AGENTS.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.format]
+# The same files as in lookafter, so that a fix there can be copied.
+exclude = ["src/toolmend/_usage.py", "tests/test_usage.py"]
+
+[tool.ruff.lint]
+# A tool can raise anything, and none of it may stop the agent.
+extend-ignore = ["BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "PLR"]
+"src/toolmend/_usage.py" = ["S110"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
