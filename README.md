@@ -2,6 +2,10 @@
 
 Your AI agent asks for tools. toolmend runs them, even when a request is a little wrong, and gives you the messages to send back.
 
+<video src="https://github.com/user-attachments/assets/92d7d6e2-746e-48e1-8948-71484f0f175f" controls width="720">
+  <a href="https://github.com/user-attachments/assets/92d7d6e2-746e-48e1-8948-71484f0f175f"><img src="https://raw.githubusercontent.com/tokenlesss/toolmend/main/docs/video.png" alt="Watch the video, 40 seconds: toolmend repairs an agent's broken tool call and runs the tool." width="720"></a>
+</video>
+
 ```python
 from openai import OpenAI
 from toolmend import run_tools, schemas_for
